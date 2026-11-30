@@ -322,7 +322,7 @@ func TestAccServiceNowNotificationResource(t *testing.T) {
 				Check: resource.ComposeAggregateTestCheckFunc(
 					resource.TestCheckResourceAttr("swo_notification.test_servicenow", "type", "servicenow"),
 					resource.TestCheckResourceAttr("swo_notification.test_servicenow", "settings.servicenow.app_token", "APP_TOKEN"),
-					resource.TestCheckResourceAttr("swo_notification.test_servicenow", "settings.servicenow.instance", "US"),
+					resource.TestCheckResourceAttr("swo_notification.test_servicenow", "settings.servicenow.instance", "myinstance"),
 				),
 			},
 			// ImportState testing
@@ -352,7 +352,7 @@ func testAccServicenowConfig(title string) string {
   		settings = {
     		servicenow = {
       			app_token = "APP_TOKEN"
-      			instance  = "US"
+      			instance  = "myinstance"
     		}
 		}
 	}`, title)
