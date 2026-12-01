@@ -15,8 +15,8 @@ jobs:
     name: Run golangci-lint
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: 'tools/go.mod'
       - name: golangci-lint
@@ -30,8 +30,8 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: 'tools/go.mod'
           cache: true
@@ -51,8 +51,8 @@ jobs:
       SWO_BASE_URL: ${{ secrets.SWO_BASE_URL }}
       SWO_API_TOKEN: ${{ secrets.SWO_API_TOKEN }}
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@v7
+      - uses: actions/setup-go@v7
         with:
           go-version-file: go.mod
       - name: Install Terraform

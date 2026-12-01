@@ -344,7 +344,8 @@ func toModelConditions(response alerts.Condition, state types.Set, diags *diag.D
 		firstOperand := cond.GetOperands()[0]
 		modelCondition := types.ObjectNull(AlertConditionAttributeTypes())
 
-		//exhaustive:ignore -- only attribute and aggregation operands can originate from Terraform
+		// Only attribute and aggregation operands can originate from Terraform.
+		//exhaustive:ignore
 		switch swoClient.AlertOperatorType(firstOperand.GetType()) {
 		case swoClient.AlertAttributeType:
 			modelCondition = attributeConditionToModel(cond, diags)
