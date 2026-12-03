@@ -87,7 +87,7 @@ resource "swo_notification" "servicenow" {
   settings = {
     servicenow = {
       app_token = "APP_TOKEN"
-      instance  = "US"
+      instance  = "myinstance"
     }
   }
 }
