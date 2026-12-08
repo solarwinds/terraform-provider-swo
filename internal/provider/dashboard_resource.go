@@ -432,7 +432,6 @@ func (r *dashboardResource) Delete(ctx context.Context, req resource.DeleteReque
 	err := r.client.DashboardsService().Delete(ctx, id)
 
 	if err != nil {
-		resp.State.RemoveResource(ctx)
 		resp.Diagnostics.AddError("swo provider error",
 			fmt.Sprintf("delete dashboard error: %s, id: %s", err, id))
 	}
