@@ -5,6 +5,8 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
+	"github.com/hashicorp/terraform-plugin-framework/resource/schema/stringplanmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
@@ -25,8 +27,11 @@ func (r *compositeMetricResource) Schema(ctx context.Context, req resource.Schem
 				Computed: true,
 			},
 			"name": schema.StringAttribute{
-				Description: "The metric name.",
+				Description: "The metric name. Changing it replaces the composite metric.",
 				Required:    true,
+				PlanModifiers: []planmodifier.String{
+					stringplanmodifier.RequiresReplace(),
+				},
 			},
 			"display_name": schema.StringAttribute{
 				Description: "Display name of the composite metric. A short description of the metric.",
