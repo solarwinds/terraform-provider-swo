@@ -28,7 +28,7 @@ resource "swo_compositemetric" "disk_io_rate" {
 ### Required
 
 - `formula` (String) PromQL query to calculate the composite metric. example: rate(system.disk.io[5m])
-- `name` (String) The metric name.
+- `name` (String) The metric name. Changing it replaces the composite metric.
 
 ### Optional
 

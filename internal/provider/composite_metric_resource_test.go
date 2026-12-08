@@ -4,8 +4,52 @@ import (
 	"fmt"
 	"testing"
 
+	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
+	"github.com/hashicorp/terraform-plugin-go/tftypes"
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
 )
+
+func TestCompositeMetricPlanReplacement(t *testing.T) {
+	server, err := testAccProtoV6ProviderFactories["swo"]()
+	if err != nil {
+		t.Fatal(err)
+	}
+	const original = `{"id":"composite.original","name":"composite.original","formula":"sum(synthetics.https.response.time)","display_name":"Original","description":"Original metric","unit":"ms"}`
+	for _, test := range []struct {
+		name        string
+		config      string
+		replaceName bool
+	}{
+		{"rename", `{"id":null,"name":"composite.renamed","formula":"sum(synthetics.https.response.time)","display_name":"Original","description":"Original metric","unit":"ms"}`, true},
+		{"formula and metadata update", `{"id":null,"name":"composite.original","formula":"max(synthetics.https.response.time)","display_name":"Updated","description":null,"unit":"s"}`, false},
+	} {
+		t.Run(test.name, func(t *testing.T) {
+			config := &tfprotov6.DynamicValue{JSON: []byte(test.config)}
+			resp, err := server.PlanResourceChange(t.Context(), &tfprotov6.PlanResourceChangeRequest{
+				TypeName:         "swo_compositemetric",
+				PriorState:       &tfprotov6.DynamicValue{JSON: []byte(original)},
+				Config:           config,
+				ProposedNewState: config,
+			})
+			if err != nil {
+				t.Fatal(err)
+			}
+			for _, diag := range resp.Diagnostics {
+				if diag.Severity == tfprotov6.DiagnosticSeverityError {
+					t.Fatalf("%s: %s", diag.Summary, diag.Detail)
+				}
+			}
+			if test.replaceName {
+				namePath := tftypes.NewAttributePath().WithAttributeName("name")
+				if len(resp.RequiresReplace) != 1 || !resp.RequiresReplace[0].Equal(namePath) {
+					t.Fatalf("expected replacement at name, got %v", resp.RequiresReplace)
+				}
+			} else if len(resp.RequiresReplace) != 0 {
+				t.Fatalf("expected an in-place update, got replacements at %v", resp.RequiresReplace)
+			}
+		})
+	}
+}
 
 func TestAccCompositeMetricResource(t *testing.T) {
 	// Tests basic CRUD.
