@@ -184,6 +184,10 @@ func (p *swoProvider) ConfigureClientVars(config swoProviderModel, resp *provide
 		config.BaseURL = types.StringValue(baseUrl)
 	}
 
+	if config.RequestTimeout.IsNull() {
+		config.RequestTimeout = types.Int64Value(30)
+	}
+
 	return &config, false
 }
 
