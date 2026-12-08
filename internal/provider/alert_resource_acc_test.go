@@ -188,7 +188,7 @@ func TestAccAlertResourceNotReporting(t *testing.T) {
 	})
 }
 
-func TestAndMetricConditionAlertResource(t *testing.T) {
+func TestAccAndMetricConditionAlertResource(t *testing.T) {
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,
@@ -258,7 +258,7 @@ func TestAndMetricConditionAlertResource(t *testing.T) {
 	})
 }
 
-func TestOrMetricConditionAlertResource(t *testing.T) {
+func TestAccOrMetricConditionAlertResource(t *testing.T) {
 	resource.Test(t, resource.TestCase{
 		PreCheck:                 func() { testAccPreCheck(t) },
 		ProtoV6ProviderFactories: testAccProtoV6ProviderFactories,

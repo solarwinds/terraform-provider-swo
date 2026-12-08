@@ -14,9 +14,8 @@ build: ## Build all Go packages
 install: ## Install the provider in GOPATH/bin
 	go install .
 
-# Some acceptance tests are not named TestAcc and run even without TF_ACC.
 test: ## Run unit tests, excluding acceptance tests
-	go test ./... -skip '^(TestAcc|TestAndMetricConditionAlertResource$$|TestOrMetricConditionAlertResource$$)' $(TESTARGS)
+	go test ./... -skip '^TestAcc' $(TESTARGS)
 
 testacc: ## Run acceptance tests (creates real resources; requires credentials)
 	TF_LOG=info TF_ACC=1 go test ./... -v -timeout 180m $(TESTARGS)
