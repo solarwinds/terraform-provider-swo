@@ -2,6 +2,7 @@ package provider
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"strings"
 
@@ -9,6 +10,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/solarwinds/swo-sdk-go/swov1"
+	"github.com/solarwinds/swo-sdk-go/swov1/models/apierrors"
 	"github.com/solarwinds/swo-sdk-go/swov1/models/components"
 	"github.com/solarwinds/swo-sdk-go/swov1/models/operations"
 )
@@ -91,6 +93,11 @@ func (r *compositeMetricResource) Read(ctx context.Context, req resource.ReadReq
 	})
 
 	if err != nil {
+		var notFound *apierrors.CommonNotFoundErrorResponse
+		if errors.As(err, &notFound) {
+			resp.State.RemoveResource(ctx)
+			return
+		}
 		resp.Diagnostics.AddError(clientErrSummary,
 			fmt.Sprintf("error reading composite metric '%s' - error: %s", tfPlan.Name, err))
 		return
