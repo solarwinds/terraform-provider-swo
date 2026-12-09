@@ -66,7 +66,10 @@ func widgetsFromPlan(ctx context.Context, plan dashboardResourceModel, diags *di
 
 	for wIdx := range planWidgets {
 		planW := &planWidgets[wIdx]
-		id := uuid.NewString()
+		id := planW.Id.ValueString()
+		if planW.Id.IsNull() || planW.Id.IsUnknown() {
+			id = uuid.NewString()
+		}
 
 		// Marshal the json encoded properties string to an object.
 		var props any

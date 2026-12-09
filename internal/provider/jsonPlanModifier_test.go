@@ -4,6 +4,7 @@ import (
 	"context"
 	"testing"
 
+	"github.com/google/uuid"
 	"github.com/hashicorp/terraform-plugin-framework/diag"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema/planmodifier"
 	"github.com/hashicorp/terraform-plugin-framework/types"
@@ -64,5 +65,38 @@ func TestWidgetsFromPlanRejectsInvalidJSON(t *testing.T) {
 	}
 	if inputs != nil || layouts != nil {
 		t.Fatal("invalid JSON must not produce widget or layout inputs")
+	}
+}
+
+func TestWidgetsFromPlanIDs(t *testing.T) {
+	for _, tc := range []struct {
+		name string
+		id   types.String
+	}{
+		{"known", types.StringValue("d612590a-d513-4ad2-8baa-b50855244404")},
+		{"unknown", types.StringUnknown()},
+		{"null", types.StringNull()},
+	} {
+		t.Run(tc.name, func(t *testing.T) {
+			ctx := context.Background()
+			widgets, diagnostics := types.SetValueFrom(ctx, types.ObjectType{AttrTypes: WidgetAttributeTypes()}, []dashboardWidgetModel{
+				{Id: tc.id, Properties: types.StringValue(`{"title":"CPU"}`)},
+			})
+			inputs, layouts := widgetsFromPlan(ctx, dashboardResourceModel{Widgets: widgets}, &diagnostics)
+			if diagnostics.HasError() || len(inputs) != 1 || len(layouts) != 1 {
+				t.Fatalf("expected one widget and layout, got %v", diagnostics)
+			}
+			id := inputs[0].Id
+			if layouts[0].Id != id {
+				t.Fatalf("layout ID %q differs from widget ID %q", layouts[0].Id, id)
+			}
+			if tc.id.IsNull() || tc.id.IsUnknown() {
+				if _, err := uuid.Parse(id); err != nil {
+					t.Fatalf("expected a generated UUID, got %q", id)
+				}
+			} else if id != tc.id.ValueString() {
+				t.Fatalf("widget ID = %q, want %q", id, tc.id.ValueString())
+			}
+		})
 	}
 }
