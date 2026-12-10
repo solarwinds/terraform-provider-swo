@@ -93,8 +93,7 @@ func (r *compositeMetricResource) Read(ctx context.Context, req resource.ReadReq
 	})
 
 	if err != nil {
-		var notFound *apierrors.CommonNotFoundErrorResponse
-		if errors.As(err, &notFound) {
+		if _, ok := errors.AsType[*apierrors.CommonNotFoundErrorResponse](err); ok {
 			resp.State.RemoveResource(ctx)
 			return
 		}
