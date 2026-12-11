@@ -1,6 +1,6 @@
 module github.com/solarwinds/terraform-provider-swo
 
-go 1.26
+go 1.26.8
 
 toolchain go1.26.10
 
@@ -15,7 +15,7 @@ require (
 	github.com/hashicorp/terraform-plugin-sdk/v2 v2.37.0
 	github.com/joho/godotenv v1.5.1
 	github.com/solarwinds/swo-client-go v0.0.26
-	github.com/solarwinds/swo-sdk-go/swov1 v0.12.1
+	github.com/solarwinds/swo-sdk-go/swov1 v0.16.0
 )
 
 require (

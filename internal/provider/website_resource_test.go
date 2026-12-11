@@ -1,11 +1,24 @@
 package provider
 
 import (
+	"context"
 	"fmt"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-sdk/v2/helper/resource"
+	"github.com/solarwinds/swo-sdk-go/swov1/models/components"
 )
+
+func TestBuildAvailabilityMonitoringWithoutTestFrom(t *testing.T) {
+	r := &websiteResource{}
+	obj, diags := r.buildAvailabilityMonitoring(context.Background(), &components.DemGetWebsiteResponseAvailabilityCheckSettings{})
+	if diags.HasError() {
+		t.Fatalf("unexpected diagnostics: %v", diags)
+	}
+	if got := obj.Attributes()["test_from_location"]; !got.IsNull() {
+		t.Errorf("test_from_location = %s, want null", got)
+	}
+}
 
 func TestAccWebsiteResource(t *testing.T) {
 	resource.Test(t, resource.TestCase{
