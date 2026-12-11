@@ -38,10 +38,9 @@ jobs:
           go-version-file: 'go.mod'
           cache: true
       - name: Install Terraform (for formatting)
-        uses: hashicorp/setup-terraform@v4
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
-          # We can safely use latest; it's for formatting only
-          terraform_version: latest
+          terraform_version: 1.17.3
       - name: Run go generate
         run: go generate ./...
       - name: Fail if generated artifacts differ
@@ -61,9 +60,9 @@ jobs:
         with:
           go-version-file: go.mod
       - name: Install Terraform
-        uses: hashicorp/setup-terraform@v4
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
-          terraform_version: latest
+          terraform_version: 1.17.3
       - name: Install dependencies
         run: go get .
       - name: Build
