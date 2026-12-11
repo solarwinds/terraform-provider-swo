@@ -23,15 +23,15 @@ jobs:
       contents: read
 
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-go@v6
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version-file: 'tools/go.mod'
           cache: true
       - name: Install Terraform (for formatting)
-        uses: hashicorp/setup-terraform@v4
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
         with:
-          terraform_version: latest
+          terraform_version: 1.17.3
       - name: Generate documentation
         run: make generate
       - name: Fail if generated artifacts differ
@@ -42,11 +42,11 @@ jobs:
     needs: [docs-verify]
     environment: prod
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # Allow goreleaser to access older tag information.
           fetch-depth: 0
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version-file: 'go.mod'
           cache: true
@@ -71,15 +71,15 @@ jobs:
           SWO_P12_PASSWORD: ${{ secrets.SWO_P12_PASSWORD }}
       - name: Checkout solarwinds-actions/gha-signing
         if: ${{ startsWith(github.ref, 'refs/tags/v') }}
-        uses: actions/checkout@v5
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           repository: solarwinds-actions/gha-signing
           token: ${{ secrets.FGPAT_ENOPS_7950_SOLARWINDS_ACTIONS }}
-          ref: v1
+          ref: 41eac546cd68e635c28b3b2be43e6e232289f246 # v1.3.3
           path: ./.github/actions/gha-signing
       - name: Azure Login (Federated Identity)
         if: ${{ startsWith(github.ref, 'refs/tags/v') }}
-        uses: azure/login@v2
+        uses: azure/login@7184910d9eb2b1c5e48f7073824a90609bb9b6d6 # v2.3.1
         with:
           client-id: ${{ vars.AZURE_CLIENT_ID }}
           tenant-id: ${{ vars.AZURE_TENANT_ID }}

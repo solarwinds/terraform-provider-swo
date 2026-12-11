@@ -659,7 +659,7 @@ func mapAvailabilitySettings(ctx context.Context, tfAvailability availabilityMon
 	if err != nil {
 		return nil, err
 	}
-	availabilitySettings.TestFrom = components.DemTestFrom{
+	availabilitySettings.TestFrom = &components.DemTestFrom{
 		Type: testFromType,
 	}
 
@@ -870,7 +870,7 @@ func (r *websiteResource) buildAvailabilityMonitoring(ctx context.Context, avail
 	}
 
 	// Map test from location and options
-	if availability.TestFrom.Type != "" {
+	if availability.TestFrom != nil && availability.TestFrom.Type != "" {
 		tfAvailability.TestFromLocation = types.StringValue(string(availability.TestFrom.Type))
 
 		if len(availability.TestFrom.Values) > 0 {
