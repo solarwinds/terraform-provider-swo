@@ -155,8 +155,8 @@ github.com/skeema/knownhosts v1.3.1 h1:X2osQ+RAjK76shCbvhHHHVl3ZlgDm8apHEHFqRjnB
 github.com/skeema/knownhosts v1.3.1/go.mod h1:r7KTdC8l4uxWRyK2TpQZ/1o5HaSzh06ePQNxPwTcfiY=
 github.com/solarwinds/swo-client-go v0.0.26 h1:R6eh6jKOTGIeAnw/2xkhxxlDispRrtmERbPIgQqkg+w=
 github.com/solarwinds/swo-client-go v0.0.26/go.mod h1:eiOec/yfEuHfsMBW6tX4gxBY2acFnOyRPryXhImkHac=
-github.com/solarwinds/swo-sdk-go/swov1 v0.16.0 h1:sAD6y4P8EHjT8kkV5M6Pu0dGwyLff3GnK0eQ9X9SLE4=
-github.com/solarwinds/swo-sdk-go/swov1 v0.16.0/go.mod h1:d3/RskTEBP6F1NJtJa6CkemIM3FF2F+cdyZCWPmjmdc=
+github.com/solarwinds/swo-sdk-go/swov1 v0.16.1 h1:pzHXz69DWEPNbSTfqT45wjqdI2I9beTtraHj7BsxThA=
+github.com/solarwinds/swo-sdk-go/swov1 v0.16.1/go.mod h1:K//09SnywVz28Fui87yMoNLj5VClYGlCwJnsCx63hyY=
 github.com/spyzhov/ajson v0.9.6 h1:iJRDaLa+GjhCDAt1yFtU/LKMtLtsNVKkxqlpvrHHlpQ=
 github.com/spyzhov/ajson v0.9.6/go.mod h1:a6oSw0MMb7Z5aD2tPoPO+jq11ETKgXUr2XktHdT8Wt8=
 github.com/stretchr/objx v0.1.0/go.mod h1:HFkY916IF+rwdDfMAkV7OtwuqBVzrE8GR6GFx+wExME=
